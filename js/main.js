@@ -19,16 +19,9 @@ if (hamburger && navLinks) {
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const loader = document.querySelector(".loader");
 
-function showStatsFinal() {
-  document.querySelectorAll(".stat h3").forEach((el) => {
-    el.textContent = el.dataset.count;
-  });
-}
-
 /* If GSAP failed to load, keep the page usable */
 if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
   if (loader) loader.remove();
-  showStatsFinal();
 } else {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -52,9 +45,7 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
     }
   }
 
-  if (prefersReducedMotion) {
-    showStatsFinal();
-  } else {
+  if (!prefersReducedMotion) {
     /* HERO TIMELINE */
     const heroTl = gsap.timeline();
 
@@ -84,21 +75,6 @@ if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
         y: 60,
         opacity: 0,
         duration: 1
-      });
-    });
-
-    /* STATS COUNTER */
-    document.querySelectorAll(".stat h3").forEach((el) => {
-      const end = parseInt(el.dataset.count, 10);
-
-      gsap.to(el, {
-        innerText: end,
-        duration: 2,
-        snap: { innerText: 1 },
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%"
-        }
       });
     });
 
