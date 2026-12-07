@@ -17,6 +17,23 @@ body {
   line-height: 1.6;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ========== HAMBURGER (hidden on desktop) ========== */
+.hamburger {
+  display: none;
+  background: none;
+  border: 0;
+  color: #e5e7eb;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* ========== CURSOR GLOW ========== */
 .cursor-glow {
   position: fixed;
@@ -120,25 +137,6 @@ body {
   color: #3b82f6;
 }
 
-.hero-subtitle {
-  color: #94a3b8;
-  margin-top: 12px;
-}
-
-.hero-img {
-  display: flex;
-  justify-content: center;
-  align-items: start;
-}
-
-.hero-img img {
-  width: min(360px, 80vw);
-  height: min(360px, 80vw);
-  object-fit: cover;
-  border-radius: 50%;
-  border: 3px solid #3b82f6;
-  box-shadow: 0 0 40px rgba(59,130,246,0.35);
-}
 .hero-card {
   display: flex;
   justify-content: center;
@@ -174,17 +172,6 @@ body {
   margin-top: 30px;
 }
 
-.hero-bg {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(59,130,246,0.25), transparent 60%);
-  top: -200px;
-  left: -200px;
-  filter: blur(60px);
-  animation: floatGlow 6s ease-in-out infinite;
-}
-
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -210,14 +197,8 @@ body {
   text-transform: uppercase;
 }
 
-@keyframes floatGlow {
-  0%,100% { transform: translate(0,0); }
-  50% { transform: translate(80px,40px); }
-}
-
 /* PROJECT CARDS PREMIUM FEEL */
 .project-card {
-  cursor: pointer;
   transition: 0.4s ease;
   position: relative;
   overflow: hidden;
@@ -370,11 +351,16 @@ body {
   line-height: 1.7;
 }
 
-#particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: -1;
+/* ========== LINKS ========== */
+#contact .card a,
+.footer a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+#contact .card a:hover,
+.footer a:hover {
+  text-decoration: underline;
 }
 
 /* ========== FOOTER ========== */
@@ -429,5 +415,20 @@ body {
 
   .nav-links.active {
     display: flex;
+  }
+}
+
+/* ========== REDUCED MOTION ========== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
